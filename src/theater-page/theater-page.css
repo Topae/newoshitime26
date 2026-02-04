@@ -1,0 +1,229 @@
+/* Theater Page Enhanced Styling */
+.theater-page {
+    background: var(--dark-bg);
+    min-height: 100vh;
+    padding-top: 100px;
+    background-image:
+        linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.8)),
+        url('https://placehold.co/1920x1080/0a0a0a/0a0a0a?text=Theater');
+    background-size: cover;
+    background-position: center;
+}
+
+.theater-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm) var(--spacing-xl);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: var(--spacing-xl);
+    animation: fadeInUp 0.8s ease;
+}
+
+.schedule-item {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.schedule-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.schedule-item:hover {
+    transform: translateX(10px) scale(1.01);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(229, 9, 20, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.schedule-item:hover::before {
+    opacity: 1;
+}
+
+.schedule-date {
+    background: var(--gradient-primary);
+    width: 90px;
+    height: 90px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 15px rgba(229, 9, 20, 0.3);
+    transition: transform 0.3s;
+}
+
+.schedule-item:hover .schedule-date {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.date-number {
+    font-size: 2rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+}
+
+.date-month {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 1px;
+}
+
+.schedule-info {
+    flex-grow: 1;
+}
+
+.schedule-top {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.schedule-team-label {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.schedule-time {
+    color: var(--primary-red);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.setlist-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+    color: white;
+    letter-spacing: -0.5px;
+}
+
+.schedule-full-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+}
+
+.schedule-action {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 180px;
+}
+
+.price-tag {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: white;
+}
+
+.btn-ticket {
+    padding: 0.8rem 1.5rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ticket:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+}
+
+.theater-info-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.theater-info-card::after {
+    content: 'JKT48';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    z-index: -1;
+}
+
+.theater-info-card h3 {
+    color: var(--primary-red);
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.theater-info-card p {
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+@media (max-width: 850px) {
+    .schedule-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+
+    .schedule-date {
+        margin: 0 auto;
+    }
+
+    .schedule-top {
+        justify-content: center;
+    }
+
+    .schedule-action {
+        text-align: center;
+        width: 100%;
+        min-width: auto;
+    }
+}
